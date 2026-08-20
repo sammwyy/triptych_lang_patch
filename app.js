@@ -147,7 +147,9 @@
     } catch (err) {
       setLangTag('Load failed', 'err');
       log('Failed to load language pack: ' + err.message, 'log-err');
-      el.offlineFallback.style.display = 'block';
+      if (window.location && window.location.protocol === 'file:') {
+        el.offlineFallback.style.display = 'block';
+      }
     }
     updateControls();
   }
@@ -177,8 +179,10 @@
       }
     } catch (err) {
       log('Could not fetch langs/ automatically: ' + err.message, 'log-err');
-      setLangTag('Offline', 'err');
-      el.offlineFallback.style.display = 'block';
+      setLangTag('Load failed', 'err');
+      if (window.location && window.location.protocol === 'file:') {
+        el.offlineFallback.style.display = 'block';
+      }
       updateControls();
     }
   }
