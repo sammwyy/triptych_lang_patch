@@ -1,0 +1,334 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triptych — Translation Patch</title>
+  <link rel="stylesheet" type="text/css" href="app.css">
+</head>
+<body>
+
+<div class="page-outer">
+  <table class="page-frame" cellpadding="0" cellspacing="0" border="0" align="center" width="760">
+    <tr>
+      <td class="top-strip">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td align="left"><b>Triptych</b> (トリプティック) &mdash; Translation Patch</td>
+            <td align="right" class="top-strip-right">ALcot &middot; 2014 Download Edition</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <tr>
+      <td class="header-cell" align="center">
+        <div class="logo-wrap">
+          <img src="assets/title.jpg" alt="Triptych" class="title-logo" width="380">
+        </div>
+        <div class="filigree-wrap">
+          <img src="assets/line_up.jpg" alt="" class="filigree-img">
+        </div>
+        <div class="nav-bar">
+          <a href="#patcher">Patcher</a>
+          <span class="nav-sep">&dagger;</span>
+          <a href="#instructions">How to Patch</a>
+          <span class="nav-sep">&dagger;</span>
+          <a href="#screenshots">Screenshots</a>
+        </div>
+        <div class="filigree-wrap">
+          <img src="assets/line_down.jpg" alt="" class="filigree-img">
+        </div>
+      </td>
+    </tr>
+
+    <tr>
+      <td class="content-cell">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" class="main-columns">
+          <tr valign="top">
+
+            <!-- LEFT SIDEBAR -->
+            <td width="212" class="sidebar-col">
+              <div class="side-box">
+                <div class="box-title">:: Package</div>
+                <div class="box-body cover-body" align="center">
+                  <img src="assets/cover.jpg" alt="Triptych Cover Art" class="cover-img" width="184">
+                  <div class="cover-caption">
+                    <b>Triptych</b> (トリプティック)<br>
+                    ALcot (2006 / 2014 DL Ed.)
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-box">
+                <div class="box-title">:: Game Info</div>
+                <div class="box-body">
+                  <table class="spec-table" width="100%" cellpadding="2" cellspacing="0" border="0">
+                    <tr>
+                      <td class="spec-k">Developer</td>
+                      <td class="spec-v">ALcot</td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">Version</td>
+                      <td class="spec-v">2014 DL Ed.</td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">Target</td>
+                      <td class="spec-v"><code>script.arc</code></td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">Size</td>
+                      <td class="spec-v" id="meta-size">1,189,625 B</td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">CRC32</td>
+                      <td class="spec-v"><code id="meta-crc">503af29e</code></td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+
+              <div class="side-box notice-box">
+                <div class="box-title notice-title">:: Backup</div>
+                <div class="box-body">
+                  <p class="small-p">
+                    Keep a copy of your original <code>script.arc</code> before replacing it, in case you want to revert or apply a future update.
+                  </p>
+                </div>
+              </div>
+
+              <div class="side-box">
+                <div class="box-title">:: Credits</div>
+                <div class="box-body">
+                  <table class="spec-table" width="100%" cellpadding="2" cellspacing="0" border="0">
+                    <tr>
+                      <td class="spec-k">Author</td>
+                      <td class="spec-v"><b>Sammwy</b></td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">Twitter</td>
+                      <td class="spec-v"><a href="https://twitter.com/sammwy" target="_blank" rel="noopener">@sammwy</a></td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">Source</td>
+                      <td class="spec-v"><a href="https://github.com/sammwyy/triptych_lang_patch" target="_blank" rel="noopener">GitHub</a></td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">Donate</td>
+                      <td class="spec-v"><a href="https://www.patreon.com/Sammwy" target="_blank" rel="noopener">Patreon (Sammwy)</a></td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">Sponsor</td>
+                      <td class="spec-v"><a href="https://github.com/sponsors/Sammwyy" target="_blank" rel="noopener">GH Sponsors</a></td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+            </td>
+
+            <td width="12" class="col-gutter">&nbsp;</td>
+
+            <!-- RIGHT MAIN COLUMN -->
+            <td class="main-col">
+
+              <!-- PATCHER PANEL -->
+              <div class="panel-box" id="patcher">
+                <div class="box-title">:: script.arc Patcher</div>
+                <div class="box-body">
+
+                  <div id="offline-fallback" class="alert-box alert-warn" style="display:none;">
+                    <b>Offline mode:</b> Opening this page via <code>file://</code> blocks reading <code>langs/*.json</code>.
+                    Serve the folder locally (<code>python -m http.server</code>) or pick the JSON files below:
+                    <div class="offline-inputs">
+                      <label>_base.json: <input type="file" id="manual-base-file" accept=".json"></label><br>
+                      <label>en.json: <input type="file" id="manual-lang-file" accept=".json"></label>
+                    </div>
+                  </div>
+
+                  <!-- STEP 1: LANGUAGE -->
+                  <div class="step-block">
+                    <div class="step-header">
+                      <span class="step-num">1</span> Language
+                    </div>
+                    <table width="100%" cellpadding="3" cellspacing="0" border="0" class="form-table">
+                      <tr>
+                        <td width="90" class="form-label"><label for="lang-select">Language:</label></td>
+                        <td>
+                          <select id="lang-select" class="classic-select" disabled>
+                            <option value="">Loading...</option>
+                          </select>
+                          <span id="lang-status-tag" class="status-tag">Loading...</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="form-label">Translated:</td>
+                        <td>
+                          <div class="meter-track">
+                            <div id="lang-coverage-bar" class="meter-fill" style="width:0%;"></div>
+                          </div>
+                          <span id="lang-coverage-text" class="muted-note">&mdash;</span>
+                        </td>
+                      </tr>
+                    </table>
+                    <div id="lang-notes" class="muted-note notes-line"></div>
+                  </div>
+
+                  <!-- STEP 2: LOAD SCRIPT.ARC -->
+                  <div class="step-block">
+                    <div class="step-header">
+                      <span class="step-num">2</span> Load <code>script.arc</code>
+                    </div>
+                    <div id="drop-zone" class="drop-zone">
+                      <div class="drop-text">
+                        Drop your original <b><code>script.arc</code></b> here or browse for it:
+                      </div>
+                      <div class="file-picker-row">
+                        <input type="file" id="arc-file" accept=".arc" class="classic-file">
+                        <button type="button" id="btn-clear-file" class="win-btn win-btn-sm" style="display:none;">Clear</button>
+                      </div>
+                    </div>
+                    <div id="file-info-box" class="file-info" style="display:none;"></div>
+                  </div>
+
+                  <!-- STEP 3: PATCH & SAVE -->
+                  <div class="step-block step-last">
+                    <div class="step-header">
+                      <span class="step-num">3</span> Patch &amp; Save
+                    </div>
+
+                    <div class="action-bar">
+                      <button type="button" id="btn-patch" class="win-btn win-btn-primary" disabled>Apply Patch</button>
+                      <button type="button" id="btn-save" class="win-btn" disabled>Save script.arc</button>
+                      <span id="result-badge" class="result-badge"></span>
+                    </div>
+
+                    <div class="progress-wrap">
+                      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td class="progress-label" id="progress-label">Ready.</td>
+                          <td class="progress-pct" align="right" id="progress-pct">0%</td>
+                        </tr>
+                      </table>
+                      <div class="progress-track">
+                        <div id="progress-fill" class="progress-fill" style="width:0%;"></div>
+                      </div>
+                    </div>
+
+                    <div id="patch-log" class="log-box" aria-live="polite"></div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- INSTRUCTIONS -->
+              <div class="panel-box" id="instructions">
+                <div class="box-title">:: How to Patch</div>
+                <div class="box-body">
+                  <ol class="classic-list">
+                    <li>Open your Triptych game folder (where <code>triptych.exe</code> and <code>script.arc</code> are).</li>
+                    <li>Back up your original <code>script.arc</code> somewhere safe.</li>
+                    <li>Select a language above, load your original <code>script.arc</code>, and click <b>Apply Patch</b>.</li>
+                    <li>Click <b>Save script.arc</b> and copy the new file into your game folder, replacing the old one.</li>
+                  </ol>
+                  <div class="caveat-box">
+                    <b>Notes:</b>
+                    <ul class="bullet-list">
+                      <li>Old saves made mid-scene on the Japanese version may load at the wrong line. Start a new game or load from a choice/title screen.</li>
+                      <li>Menus and config screens are in <code>system.arc</code> / <code>triptych.exe</code> and remain in Japanese.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </td>
+          </tr>
+        </table>
+
+        <!-- SCREENSHOTS SECTION -->
+        <div class="panel-box full-box" id="screenshots">
+          <div class="box-title">:: Screenshots</div>
+          <div class="box-body">
+            <table width="100%" cellpadding="4" cellspacing="0" border="0" class="gallery-table">
+              <tr valign="top" align="center">
+                <td width="25%">
+                  <a href="assets/ss01.jpg" class="thumb-link" data-caption="Title Screen">
+                    <img src="assets/ss01.jpg" alt="Triptych Title Screen" class="thumb-img" width="160" height="120">
+                    <span class="thumb-cap">Title Screen</span>
+                  </a>
+                </td>
+                <td width="25%">
+                  <a href="assets/ss02.jpg" class="thumb-link" data-caption="Academy Courtyard">
+                    <img src="assets/ss02.jpg" alt="Academy Courtyard" class="thumb-img" width="160" height="120">
+                    <span class="thumb-cap">Dialogue</span>
+                  </a>
+                </td>
+                <td width="25%">
+                  <a href="assets/ss03.jpg" class="thumb-link" data-caption="Choice Prompt">
+                    <img src="assets/ss03.jpg" alt="Choice Prompt" class="thumb-img" width="160" height="120">
+                    <span class="thumb-cap">Choices</span>
+                  </a>
+                </td>
+                <td width="25%">
+                  <a href="assets/ss04.jpg" class="thumb-link" data-caption="Event CG">
+                    <img src="assets/ss04.jpg" alt="Event CG" class="thumb-img" width="160" height="120">
+                    <span class="thumb-cap">Event CG</span>
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td class="footer-cell" align="center">
+        <div class="filigree-wrap">
+          <img src="assets/line_down.jpg" alt="" class="filigree-img">
+        </div>
+        <div class="footer-text">
+          Patch by <b>Sammwy</b> &middot;
+          <a href="https://twitter.com/sammwy" target="_blank" rel="noopener">Twitter</a> &middot;
+          Open source: <a href="https://github.com/sammwyy/triptych_lang_patch" target="_blank" rel="noopener">github.com/sammwyy/triptych_lang_patch</a> &middot;
+          <a href="https://www.patreon.com/Sammwy" target="_blank" rel="noopener">Patreon</a> &middot;
+          <a href="https://github.com/sponsors/Sammwyy" target="_blank" rel="noopener">GitHub Sponsors</a><br>
+          Triptych (トリプティック) &copy; 2006 ALcot. Unofficial fan translation patch; requires your own copy of <code>script.arc</code>.
+        </div>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<!-- SCREENSHOT VIEWER -->
+<div id="viewer-overlay" class="viewer-overlay" style="display:none;">
+  <table width="100%" height="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td align="center" valign="middle">
+        <div class="viewer-window">
+          <div class="viewer-bar">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="left" id="viewer-caption">Screenshot</td>
+                <td align="right">
+                  <button type="button" id="viewer-prev" class="win-btn win-btn-sm">&lt; Prev</button>
+                  <button type="button" id="viewer-next" class="win-btn win-btn-sm">Next &gt;</button>
+                  <button type="button" id="viewer-close" class="win-btn win-btn-sm">Close [X]</button>
+                </td>
+              </tr>
+            </table>
+          </div>
+          <div class="viewer-body" align="center">
+            <img id="viewer-img" src="" alt="" class="viewer-img">
+          </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<script type="text/javascript" src="triptych.js"></script>
+<script type="text/javascript" src="app.js"></script>
+</body>
+</html>

@@ -1,150 +1,53 @@
-# tripatch - Triptych Patch Installer & Toolkit
+# Triptych Translation Patch
 
-A single small `.exe` that installs (and authors) translation patches for
-**Triptych** (ALcot, 2014 Download Edition, AZSys engine).
+Browser-based translation patcher for **Triptych** (ALcot, 2014 Download Edition, AZSys engine).
 
-There are two ways to use it:
+**Web Patcher:** https://sammwyy.github.io/triptych_lang_patch/
 
-- **Players** just double-click `tripatch.exe` and follow two dialogs.
-- **Translators** use the `extract` and `build` commands from a terminal.
+## Usage
 
----
+Open the web patcher at https://sammwyy.github.io/triptych_lang_patch/ (or serve this folder locally with `python -m http.server`):
 
-## For players: installing a patch
+1. Pick a language from the selector.
+2. Load your original, unpatched `script.arc` (size `1,189,625` bytes, CRC32 `503af29e`).
+3. Click **Apply Patch**, wait for verification to finish, then click **Save script.arc**.
+4. Back up your original `script.arc` and replace it in your game folder with the patched file.
 
-1. Put `tripatch.exe` and the patch file (a `.json`) anywhere you like.
-2. **Double-click `tripatch.exe`.**
-3. A window opens and asks you to pick the **patch `.json`** file.
-4. Then it asks you to pick the **game folder** - the folder that contains
-   `triptych.exe` and `script.arc`.
-5. It checks that the folder really is the game, applies the patch, and shows a
-   success message. Press Enter to close.
+## Repository layout
 
-That's it. You can re-run it as many times as you want.
+- `index.html` / `app.css` / `app.js` — web interface
+- `triptych.js` — AZSys `ARC\x1a` / `ASB\x1a` unpacker, CP932 encoder, bytecode jump relocator, and repacker
+- `langs/_base.json` — original `script.arc` fingerprint and text offset table
+- `langs/languages.json` — language selector manifest
+- `langs/en.json` — English translation
+- `assets/` — cover art, logo, dividers, and screenshots
 
-### How it protects your game
+## Adding a language
 
-The first time you patch, the installer copies the original `script.arc` into a
-`backup\` folder inside the game directory:
-
-```
-<game>\script.arc            <- the file the game loads (gets patched)
-<game>\backup\script.arc     <- pristine original, created automatically
-```
-
-On every run it patches **from the backup**, never from the already-patched
-file, so re-installing or switching patches never stacks corruption. Your
-original is always safe.
-
-### Uninstalling
-
-Copy `backup\script.arc` back over `script.arc`. Done.
-
----
-
-## For translators: authoring a patch
-
-The tool exposes two commands. Both take `--input` / `--output` paths.
-
-### 1. Extract the text
-
-```
-tripatch extract --input path\to\script.arc --output texts.json
-```
-
-- Reads the original `script.arc`.
-- Makes a pristine backup next to it (`backup\script.arc`) and reads from that.
-- Writes every translatable line to `texts.json`.
-
-### 2. Translate
-
-Open `texts.json` in any UTF-8 text editor and fill in the `"en"` fields:
+1. Add a new JSON file under `langs/<code>.json` following the same grouped format as `langs/en.json`:
 
 ```json
 {
-  "_meta": { "source": "script.arc", "...": "..." },
-  "files": {
-    "kar_c1_000_01.asb": [
-      { "offset": "0x18f", "type": "text",
-        "jp": "太陽が水平線の向こうに沈んでいく。",
-        "en": "The sun sinks beyond the horizon." },
-      { "offset": "0xc341", "type": "choice",
-        "jp": ["選択肢A", "選択肢B"],
-        "en": ["Option A", "Option B"] }
-    ]
+  "kar_c1_000_01.asb": {
+    "0x48": "Scene title",
+    "0x18f": "Dialogue line"
   }
 }
 ```
 
-- An empty `"en"` keeps the original Japanese line.
-- `choice` units use a list, one entry per option.
-- Translations can be **any length** - records are resized and internal jump
-  offsets are relocated automatically.
-- `offset` is a stable anchor into the original script. **Never edit it.**
+Choice entries use arrays of strings in option order. Missing offsets keep the original Japanese line. Text must be representable in CP932 (smart quotes, dashes, and ellipses are normalized automatically).
 
-### 3. Build / apply
+2. Register the new language in `langs/languages.json`.
 
-```
-tripatch build --input texts.json --output path\to\game-folder --verify
-```
+## Notes
 
-- `--output` is the game folder (or the `script.arc` path directly).
-- Creates `backup\script.arc` if missing, patches from the backup, writes the
-  result over the game's `script.arc`.
-- `--verify` decrypts and re-parses every script in the result as a self check.
+- Saves created mid-scene on the unpatched Japanese `script.arc` store script offsets and may resume at the wrong spot; start a new game or load from a title/choice screen.
+- UI menus and settings live in `system.arc` and `triptych.exe` and are not modified here.
 
-The finished `texts.json` is the patch you ship to players - they just
-double-click `tripatch.exe` and select it.
+## Credits
 
----
-
-## How it works (technical)
-
-`script.arc` is an AZSys `ARC\x1a` container holding 347 encrypted `.asb`
-scripts. Each script is zlib-compressed and additively encrypted (game key
-`0x1DE71CB9`) and contains bytecode records:
-
-```
-+0  u32  opcode
-+4  u32  record length (including this 8-byte header)
-+8  ...  args
-```
-
-Text lives inline (CP932, NUL-terminated) in these opcodes:
-
-| opcode | meaning      | extracted as |
-|--------|--------------|--------------|
-| `0x04` | scene title  | `title`      |
-| `0x29` | speaker name | `speaker`    |
-| `0x2a` | dialogue     | `text`       |
-| `0x0d` | choice menu  | `choice` (list of options) |
-
-Opcodes `0x0a`, `0x0b`, `0x0c` are jumps whose first argument is an absolute
-byte offset into the same script; when a record is resized, every jump target
-is relocated. The ARC index is LZSS-compressed with a CRC32 and is rebuilt and
-re-signed, so entries can grow freely.
-
-### Building from source
-
-Requires a Rust toolchain (`cargo`):
-
-```
-cargo build --release
-```
-
-The binary is written to `target\release\tripatch.exe`.
-
----
-
-## Notes & caveats
-
-- Output encoding is CP932 (ASCII is a subset, so plain English is safe). Smart
-  quotes, en/em dashes and ellipses are auto-converted to CP932-safe forms; any
-  other unmappable character aborts the build with a clear message.
-- The engine wraps long Japanese text and may break long English lines
-  mid-word; keep lines short if that bothers you.
-- Saves made mid-scene with the old `script.arc` store a script position and
-  may resume at the wrong spot after patching. Save at choice or title screens,
-  or start a fresh game when in doubt.
-- UI text (menus, config) is not in `script.arc`; it lives in `system.arc` and
-  the executable, and is not handled here.
+- **Author:** Sammwy
+- **Twitter:** https://twitter.com/sammwy
+- **Source:** https://github.com/sammwyy/triptych_lang_patch
+- **Patreon:** https://www.patreon.com/Sammwy
+- **GitHub Sponsors:** https://github.com/sponsors/Sammwyy

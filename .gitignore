@@ -1,1 +1,6 @@
-/target
+.DS_Store
+Thumbs.db
+script.arc
+*.arc
+backup/
+node_modules/

@@ -1,0 +1,12 @@
+[
+  {
+    "code": "en",
+    "name": "English",
+    "nativeName": "English",
+    "file": "en.json",
+    "translatedUnits": 38260,
+    "totalUnits": 38659,
+    "status": "Complete (main story)",
+    "notes": "Unofficial English translation patch for Triptych (2014 Download Edition)."
+  }
+]
